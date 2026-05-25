@@ -13,5 +13,12 @@ path = "src/lib.rs"
 [dependencies]
 hyperbot-core = { workspace = true }
 async-trait = { workspace = true }
-rust_decimal = { workspace = true }
+# `maths` brings Decimal::sqrt for std-dev; `serde`/`macros` come from workspace.
+rust_decimal = { workspace = true, features = ["maths"] }
+serde = { workspace = true }
 tracing = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }
+chrono = { workspace = true }
+rust_decimal_macros = { workspace = true }

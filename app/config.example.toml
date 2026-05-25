@@ -1,0 +1,60 @@
+# Hyperbot example configuration.
+#
+# Copy to `config.toml` and edit. PAPER mode is the safe default: it runs the
+# strategy against REAL Hyperliquid prices but simulates execution, so no real
+# funds are ever at risk. LIVE mode additionally requires the
+# `--i-understand-live-risk` CLI flag.
+#
+# Decimal values are written as quoted strings so they parse exactly (no f64).
+
+# --- Core bot config (flattened at the top level) --------------------------
+
+# "paper" | "live"
+mode = "paper"
+
+# Hyperliquid API base URL. Mainnet:
+api_url = "https://api.hyperliquid.xyz"
+
+# How often to poll market data and run a strategy tick (seconds).
+poll_interval_secs = 15
+
+# Name of the ENV VAR holding the agent wallet private key. The key itself is
+# read at runtime and NEVER written to a file or logged. Only needed in LIVE.
+wallet_env_var = "HYPERBOT_WALLET_KEY"
+
+# Public on-chain account address the agent wallet acts for. Required in LIVE.
+# account_address = "0x0000000000000000000000000000000000000000"
+
+# Candle interval the strategy runs on: "1m" | "5m" | "15m" | "1h" | "4h" | "1d"
+candle_interval = "1h"
+
+# How many candles of history to fetch per symbol each tick.
+candle_lookback = 100
+
+# In LIVE mode, flatten all positions on Ctrl-C shutdown. Default: leave them
+# open and log clearly.
+flatten_on_shutdown = false
+
+# --- Paper-simulator parameters --------------------------------------------
+
+[paper]
+# Starting account equity (USDC) the paper account opens with.
+start_equity = "1000"
+# One-sided slippage on the aggressing side, in basis points (5 = 0.05%).
+slippage_bps = "5"
+# Taker fee per fill, in basis points (Hyperliquid taker ~= 4.5bps).
+taker_fee_bps = "4.5"
+
+# --- Hard risk parameters (mandated ceilings) ------------------------------
+
+[risk]
+# Max fraction of bankroll risked per trade (stop-distance basis). <= 0.02.
+max_risk_per_trade_pct = "0.02"
+# Daily realized+unrealized loss that halts NEW entries. -4%.
+daily_loss_limit_pct = "0.04"
+# Drawdown from the high-water mark that trips the kill-switch. -20%.
+max_drawdown_pct = "0.20"
+# Max leverage on any position. 1x.
+max_leverage = "1"
+# Symbols the bot may trade. BTC and ETH only.
+allowed_symbols = ["Btc", "Eth"]

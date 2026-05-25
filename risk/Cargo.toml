@@ -14,4 +14,9 @@ path = "src/lib.rs"
 hyperbot-core = { workspace = true }
 async-trait = { workspace = true }
 rust_decimal = { workspace = true }
+chrono = { workspace = true }
 tracing = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }
+rust_decimal_macros = { workspace = true }
