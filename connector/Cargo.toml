@@ -1,0 +1,21 @@
+[package]
+name = "hyperbot-connector"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Hyperliquid connector: real MarketData feed + live Execution. Stub — implemented by the connector agent."
+
+[lib]
+name = "hyperbot_connector"
+path = "src/lib.rs"
+
+[dependencies]
+hyperbot-core = { workspace = true }
+async-trait = { workspace = true }
+anyhow = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+rust_decimal = { workspace = true }
+chrono = { workspace = true }
+# TODO(agent): add the Hyperliquid SDK + reqwest/ws client here.

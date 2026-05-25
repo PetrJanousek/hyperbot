@@ -1,0 +1,20 @@
+[package]
+name = "hyperbot-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Shared domain types and trait contracts for the Hyperbot Hyperliquid trading bot."
+
+[lib]
+name = "hyperbot_core"
+path = "src/lib.rs"
+
+[dependencies]
+# Keep this list lean — `core` is the contract every other crate links against.
+serde = { workspace = true }
+rust_decimal = { workspace = true }
+rust_decimal_macros = { workspace = true }
+chrono = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }

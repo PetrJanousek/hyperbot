@@ -1,0 +1,47 @@
+[workspace]
+resolver = "2"
+members = ["core", "connector", "strategy", "risk", "app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+authors = ["Hyperbot contributors"]
+
+# Shared dependency versions. Member crates opt in via `dep.workspace = true`.
+# Keep `core` dependency-light — it is the shared contract.
+[workspace.dependencies]
+# Async runtime
+tokio = { version = "1.47", features = ["full"] }
+async-trait = "0.1.89"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.9"
+
+# Money / sizes / prices — Decimal, never f64.
+rust_decimal = { version = "1.38", features = ["serde", "macros"] }
+rust_decimal_macros = "1.38"
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Errors
+anyhow = "1.0"
+thiserror = "2.0"
+
+# Logging / tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Internal crates (path deps so members reference each other by workspace version)
+hyperbot-core = { path = "core" }
+hyperbot-connector = { path = "connector" }
+hyperbot-strategy = { path = "strategy" }
+hyperbot-risk = { path = "risk" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

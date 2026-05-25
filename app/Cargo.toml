@@ -1,0 +1,22 @@
+[package]
+name = "hyperbot-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Hyperbot binary: wires market data, strategy, risk, and execution together."
+
+[[bin]]
+name = "hyperbot"
+path = "src/main.rs"
+
+[dependencies]
+hyperbot-core = { workspace = true }
+hyperbot-connector = { workspace = true }
+hyperbot-strategy = { workspace = true }
+hyperbot-risk = { workspace = true }
+
+tokio = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
