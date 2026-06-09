@@ -6,7 +6,8 @@ members = ["core", "connector", "strategy", "risk", "app"]
 version = "0.1.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
-authors = ["Hyperbot contributors"]
+authors = ["Petr Janousek"]
+repository = "https://github.com/PetrJanousek/hyperbot"
 
 # Shared dependency versions. Member crates opt in via `dep.workspace = true`.
 # Keep `core` dependency-light — it is the shared contract.

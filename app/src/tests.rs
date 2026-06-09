@@ -279,7 +279,7 @@ async fn paper_decision_path_open_exit_and_stop() {
     md.set_mid(dec!(104));
     let account_at_100 = paper.fetch_account_state().await.unwrap();
     let exit_candles = reverted_candles();
-    let ctx_exit = ctx_for(&exit_candles, dec!(104), &[pos.clone()]);
+    let ctx_exit = ctx_for(&exit_candles, dec!(104), std::slice::from_ref(pos));
     let exit_signals = strategy.on_tick(&ctx_exit).await.unwrap();
     let exit = exit_signals
         .iter()

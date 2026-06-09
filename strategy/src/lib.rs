@@ -12,6 +12,7 @@
 //!      and
 //!    * the **ADX** (Average Directional Index), the standard trend-strength
 //!      gauge.
+//!
 //!    Either one tripping its threshold means "trending → stand aside".
 //!
 //! 2. **Builds a mean + bands.** A simple moving average `SMA(N)` is the mean;

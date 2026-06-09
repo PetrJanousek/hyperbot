@@ -305,11 +305,8 @@ async fn shorts_disabled_by_default_at_upper_band() {
 
     let out = run(&mut strat, &ctx).await;
     // Either Hold or, at most, not a Short.
-    match signal_for(&out, Symbol::Btc) {
-        Signal::Enter { side, .. } => {
-            assert_ne!(side, Side::Short, "shorts must be disabled by default")
-        }
-        _ => {}
+    if let Signal::Enter { side, .. } = signal_for(&out, Symbol::Btc) {
+        assert_ne!(side, Side::Short, "shorts must be disabled by default");
     }
 }
 

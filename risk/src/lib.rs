@@ -436,8 +436,10 @@ mod tests {
     #[tokio::test]
     async fn symbol_not_allowed_rejected() {
         // Restrict allow-list to ETH only; a BTC entry must be rejected.
-        let mut params = RiskParams::default();
-        params.allowed_symbols = vec![Symbol::Eth];
+        let params = RiskParams {
+            allowed_symbols: vec![Symbol::Eth],
+            ..RiskParams::default()
+        };
         let mut e = HardRiskEngine::new(params);
         let acct = account(dec!(1000), vec![]);
         let tk = ticker(Symbol::Btc, dec!(100));
